@@ -12,8 +12,14 @@ interface IData {
 export default function Home() {
   const [loading, setLoading] = useState<boolean>(false);
   const [data, setData] = useState<IData[]>([]);
-  const [fav, setFav] = useState<boolean>(false);
-  const toggleFav = () => setFav(!fav)
+  const [fav, setFav] = useState<number[]>([]);
+  const toggleFav = (id: number) => {
+    setFav((prev) =>
+      prev.includes(id)
+        ? prev.filter((itemId) => itemId !== id)
+        : [...prev, id]
+    );
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -36,7 +42,7 @@ export default function Home() {
     <div className="w-full grid-cols-4 items-center">
       {loading ? (
         <div className="">
-          <p></p>
+          <i className="fa-solid fa-spinner text-xl text-yellow-400 animate-spin"></i>
         </div>
       ) : (
         <section className="w-full px-2 lg:px-10">
@@ -55,12 +61,11 @@ export default function Home() {
                     <p className="w-fit bg-orange-300 text-center py-1 px-2 rounded-full truncate text-xs lg:text-base">{item.category}</p>
                   </div>
                 </Link>
-                <i 
-                className={`absolute top-0 right-0 z-30 cursor-pointer ${fav ? "fa-solid fa-heart text-rose-400" : "fa-regular fa-heart text-black"}`}
-                onClick={toggleFav}
+                <i
+                  className={`absolute top-0 right-0 z-30 cursor-pointer ${fav.includes(item.id) ? "fa-solid fa-heart text-rose-400" : "fa-regular fa-heart text-black"}`}
+                  onClick={() => toggleFav(item.id)}
                 >
                 </i>
-                {/* <button className="bg-blue-950 p-2 rounded-lg hover:bg-blue-950/50">Add to Cart</button> */}
               </div>
             ))}
           </div>

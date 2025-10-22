@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <div className='w-full'>
-      <section className="w-full bg-white text-black h-38 flex flex-col justify-center fixed lg:static">
+      <section className="w-full bg-white text-black h-38 flex flex-col justify-center lg:static">
         <div className="w-full justify-between hidden lg:flex p-4">
           <div className="w-2/12 flex flex-col items-center">
             <h1 className="text-2xl font-bold">
@@ -43,7 +43,7 @@ export default function Header() {
         </div>
 
         {/* sm nav */}
-        <div className="fixed top-0 bg-white z-30 flex items-center justify-between w-full gap-2 pr-2 lg:hidden p-4">
+        <div className="fixed top-0 bg-white z-50 flex items-center justify-between w-full gap-2 pr-2 lg:hidden p-4">
           <button onClick={toggleMenu} className="relative cursor-pointer">
             <div className="relative flex flex-col justify-between w-5 h-3 mt-1">
               <span
@@ -76,7 +76,7 @@ export default function Header() {
 
         {/* Dropdown Menu */}
         <div
-          className={`lg:hidden fixed top-0 left-0 w-full h-full bg-white/40 backdrop-blur-xl z-10 duration-300 ${open ? "translate-x-0" : "translate-x-full hidden"
+          className={`lg:hidden fixed top-0 left-0 z-40 w-full h-full bg-white duration-300 ${open ? "translate-x-0" : "translate-x-full hidden"
             }`}
         >
           <div className="px-6 mt-24 space-y-4 text-lg text-black">
